@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>URL Shortener</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<nav class="navbar">
+    <!-- LEFT -->
+    <div class="nav-left">
+        <h3>URL Shortener</h3>
+    </div>
+
+    <!-- CENTER -->
+    <div class="nav-center">
+        {% if current_user.is_authenticated %}
+            <span class="nav-user">Welcome, {{ current_user.username }} 👋</span>
+        {% endif %}
+    </div>
+
+    <!-- RIGHT -->
+    <div class="nav-right">
+        {% if not current_user.is_authenticated %}
+            <a href="{{ url_for('login') }}" class="nav-link">Login</a>
+            <a href="{{ url_for('register') }}" class="nav-link">Register</a>
+        {% else %}
+            <a href="{{ url_for('logout') }}" class="logout-btn">Logout</a>
+        {% endif %}
+    </div>
+</nav>
+
+{% block content %}
+{% endblock %}
+
+</body>
+</html>

@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="hero">
+    <div class="hero-content">
+        <h1>Welcome to URL Shortener 🔗</h1>
+
+        <p class="subtitle">
+            Shorten long URLs, track clicks, and share clean links easily.
+        </p>
+
+        <p class="hint">
+            To get started, please login or create a new account.
+        </p>
+
+        <div class="hero-buttons">
+            <a href="{{ url_for('login') }}" class="btn btn-login">Login</a>
+            <a href="{{ url_for('register') }}" class="btn btn-register">Register</a>
+        </div>
+    </div>
+</section>
+{% endblock %}
